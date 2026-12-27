@@ -69,3 +69,11 @@ def test_longer_phrase_wins_regardless_of_table_order(monkeypatch):
     # A shorter key sharing a start position must not preempt a longer one.
     monkeypatch.setitem(MARKS, "xx", {"a": ".", "a.b": "!"})
     assert spoken_punctuation("x a.b.", "xx") == "x!"
+
+
+def test_azerbaijani_spoken_punctuation():
+    assert spoken_punctuation("Salam, vergül. Necəsən? Sual işarəsi. Yaxşıyam! Nöqtə.", "az") == (
+        "Salam, Necəsən? Yaxşıyam."
+    )
+    assert spoken_punctuation("Bir. Yeni sətir. İki yeni abzas", "az") == "Bir.\nİki\n\n"
+    assert spoken_punctuation("Bu nöqtə vacibdir.", "az") == "Bu nöqtə vacibdir."
