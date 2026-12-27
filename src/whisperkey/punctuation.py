@@ -32,6 +32,13 @@ MARKS = {
         "xuống đoạn": "\n\n",
         "xuống dòng": "\n",
     },
+    "az": {
+        "vergül": ",",
+        "nöqtə": ".",
+        "sual işarəsi": "?",
+        "yeni sətir": "\n",
+        "yeni abzas": "\n\n",
+    },
 }
 
 
